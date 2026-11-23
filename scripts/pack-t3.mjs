@@ -94,7 +94,7 @@ try {
     path.join(staging, 't3-fork.json'),
     JSON.stringify(
       {
-        repository: 'https://github.com/pingdotgg/enriched-markdown',
+        repository: 'https://github.com/NoahHendrickson/enriched-markdown',
         commit: git('rev-parse', 'HEAD'),
         upstreamCommit: '44f1d1342ab2d5eb86c8311557e7a816f25b24cc',
         version: pkg.version,
