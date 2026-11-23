@@ -96,8 +96,11 @@ static const CGFloat kCodeBackgroundBorderWidth = 0.5;
 
                                  // CodeRenderer kerns this much space outside the span's ends. The glyph
                                  // bounds already take in the last glyph's kern, so only the start widens.
+                                 // At a line start nothing reserves that space, so the chip stops at the
+                                 // view's edge rather than being clipped there.
                                  if (isFirst) {
-                                   CGFloat padding = self->_config.codePaddingHorizontal;
+                                   CGFloat padding =
+                                       MIN(self->_config.codePaddingHorizontal, MAX(finalRect.origin.x - origin.x, 0));
                                    finalRect.origin.x -= padding;
                                    finalRect.size.width += padding;
                                  }
