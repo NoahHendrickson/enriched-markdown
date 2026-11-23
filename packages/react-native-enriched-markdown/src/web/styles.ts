@@ -295,8 +295,8 @@ function codeStyle(style: MarkdownStyleInternal): CSSProperties {
     color: code.color,
     backgroundColor: code.backgroundColor,
     border: `1px solid ${code.borderColor}`,
-    borderRadius: 3,
-    padding: '1px 4px',
+    borderRadius: code.borderRadius,
+    padding: `1px ${code.paddingHorizontal}px`,
     direction: 'ltr',
     unicodeBidi: 'embed',
   };

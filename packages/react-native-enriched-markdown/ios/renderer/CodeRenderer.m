@@ -63,6 +63,19 @@
     codeAttributes[@"BlockLineHeight"] = @(UIFontLineHeight(blockFont));
 
     [output setAttributes:codeAttributes range:range];
+
+    // Kerning, not padding characters, makes room for the background's horizontal padding,
+    // so copied text stays exactly the span's content.
+    CGFloat padding = _config.codePaddingHorizontal;
+    if (padding > 0) {
+      [output addAttribute:NSKernAttributeName value:@(padding) range:NSMakeRange(NSMaxRange(range) - 1, 1)];
+      if (range.location > 0 && [output.string characterAtIndex:range.location - 1] != '\n') {
+        NSNumber *kern = [output attribute:NSKernAttributeName atIndex:range.location - 1 effectiveRange:NULL];
+        [output addAttribute:NSKernAttributeName
+                       value:@(kern.doubleValue + padding)
+                       range:NSMakeRange(range.location - 1, 1)];
+      }
+    }
   }
 }
 
