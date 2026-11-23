@@ -5,7 +5,6 @@
 
 NSString *const CodeAttributeName = @"Code";
 
-static const CGFloat kCodeBackgroundCornerRadius = 2.0;
 static const CGFloat kCodeBackgroundBorderWidth = 0.5;
 
 void ENRMEnumerateWholeRuns(NSAttributedString *text, NSString *name, NSRange range, void (^block)(NSRange run))
@@ -105,6 +104,14 @@ void ENRMEnumerateWholeRuns(NSAttributedString *text, NSString *name, NSRange ra
                                                           usedRect.size.width, usedRect.size.height);
                                  }
 
+                                 // CodeRenderer kerns this much space outside the span's ends. The glyph
+                                 // bounds already take in the last glyph's kern, so only the start widens.
+                                 if (isFirst) {
+                                   CGFloat padding = self->_config.codePaddingHorizontal;
+                                   finalRect.origin.x -= padding;
+                                   finalRect.size.width += padding;
+                                 }
+
                                  // Ensure consistent height and no gaps
                                  if (finalRect.size.height < referenceHeight) {
                                    finalRect.size.height = referenceHeight;
@@ -166,10 +173,10 @@ void ENRMEnumerateWholeRuns(NSAttributedString *text, NSString *name, NSRange ra
 
   return [UIBezierPath bezierPathWithRoundedRect:rect
                                byRoundingCorners:corners
-                                     cornerRadii:CGSizeMake(kCodeBackgroundCornerRadius, kCodeBackgroundCornerRadius)];
+                                     cornerRadii:CGSizeMake(_config.codeBorderRadius, _config.codeBorderRadius)];
 #else
   // NSBezierPath doesn't support per-corner rounding — use uniform corner radius
-  CGFloat cornerRadius = (isFirst || isLast) ? kCodeBackgroundCornerRadius : 0;
+  CGFloat cornerRadius = (isFirst || isLast) ? _config.codeBorderRadius : 0;
   return UIBezierPathWithRoundedRect(rect, cornerRadius);
 #endif
 }
@@ -177,7 +184,7 @@ void ENRMEnumerateWholeRuns(NSAttributedString *text, NSString *name, NSRange ra
 - (UIBezierPath *)openBorderPathForRect:(CGRect)rect isFirst:(BOOL)isFirst isLast:(BOOL)isLast
 {
   UIBezierPath *path = [UIBezierPath bezierPath];
-  CGFloat r = kCodeBackgroundCornerRadius;
+  CGFloat r = _config.codeBorderRadius;
   CGFloat inset = kCodeBackgroundBorderWidth / 2.0;
   CGRect insetRect = CGRectInset(rect, inset, inset);
 
