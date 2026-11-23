@@ -174,9 +174,10 @@ interface StrongStyle {
   /**
    * Controls whether bold is applied on top of the custom fontFamily.
    * Only relevant when fontFamily is set. Defaults to 'bold'.
-   * Set to 'normal' to use the font face as-is without adding bold.
+   * Set to 'normal' to use the font face as-is without adding bold, or, on
+   * iOS, a numeric weight such as '500' for a lighter emphasis.
    */
-  fontWeight?: 'bold' | 'normal';
+  fontWeight?: 'bold' | 'normal' | '500' | '600';
   color?: string;
 }
 

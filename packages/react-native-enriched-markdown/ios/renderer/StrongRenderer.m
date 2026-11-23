@@ -39,7 +39,11 @@
                             UIFont *resolvedFont = currentFont;
 
                             if (strongFontFamily.length > 0) {
-                              NSString *weight = useNormalWeight ? nil : @"bold";
+                              // A numeric weight such as "500" passes through as is.
+                              NSString *weight = nil;
+                              if (!useNormalWeight) {
+                                weight = strongFontWeight.length > 0 ? strongFontWeight : @"bold";
+                              }
                               resolvedFont = [ENRMFont updateFont:currentFont
                                                        withFamily:strongFontFamily
                                                              size:nil
