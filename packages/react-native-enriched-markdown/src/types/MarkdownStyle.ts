@@ -213,6 +213,10 @@ interface CodeStyle {
   color?: string;
   backgroundColor?: string;
   borderColor?: string;
+  /** Corner radius of the inline code background. Defaults to 2. iOS and web. */
+  borderRadius?: number;
+  /** Space between the inline code background's edges and its text. Defaults to 0. iOS and web. */
+  paddingHorizontal?: number;
 }
 
 interface ImageStyle {
