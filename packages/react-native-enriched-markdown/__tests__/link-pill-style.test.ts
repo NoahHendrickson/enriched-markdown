@@ -28,6 +28,7 @@ it('requires an explicit pill opt-in and preserves ordinary link overrides', () 
       paddingHorizontal: 6,
       paddingVertical: 2,
       lineHeight: 0,
+      fontScale: 1,
       borderWidth: 0,
       borderColor: normalizeColor('transparent'),
       maxWidth: 0,

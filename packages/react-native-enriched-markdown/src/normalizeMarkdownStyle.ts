@@ -210,6 +210,7 @@ const DEFAULT_NORMALIZED_STYLE = Object.freeze({
     borderColor: normalizeColor('#F8D7DA')!,
     borderRadius: 2,
     paddingHorizontal: 0,
+    paddingVertical: -1,
   },
   image: {
     height: 200,
