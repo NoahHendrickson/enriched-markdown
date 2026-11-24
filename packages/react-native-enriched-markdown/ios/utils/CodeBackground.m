@@ -115,8 +115,25 @@ void ENRMEnumerateWholeRuns(NSAttributedString *text, NSString *name, NSRange ra
                                    finalRect.size.width += padding;
                                  }
 
-                                 // Ensure consistent height and no gaps
-                                 if (finalRect.size.height < referenceHeight) {
+                                 CGFloat paddingVertical = self->_config.codePaddingVertical;
+                                 UIFont *font =
+                                     paddingVertical >= 0
+                                         ? [layoutManager.textStorage
+                                                    attribute:NSFontAttributeName
+                                                      atIndex:[layoutManager
+                                                                  characterIndexForGlyphAtIndex:intersect.location]
+                                               effectiveRange:NULL]
+                                         : nil;
+                                 if (font) {
+                                   // Hug the code's font on its baseline rather than filling the line, so
+                                   // chips on consecutive lines keep a gap. The glyph location already
+                                   // carries the block's baseline offset.
+                                   CGFloat baseline = rect.origin.y + origin.y +
+                                                      [layoutManager locationForGlyphAtIndex:intersect.location].y;
+                                   finalRect.origin.y = baseline - font.ascender - paddingVertical;
+                                   finalRect.size.height = font.ascender - font.descender + 2 * paddingVertical;
+                                 } else if (finalRect.size.height < referenceHeight) {
+                                   // Ensure consistent height and no gaps
                                    finalRect.size.height = referenceHeight;
                                  }
 

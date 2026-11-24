@@ -129,6 +129,7 @@ export interface LinkPillInternal {
   paddingHorizontal: number;
   paddingVertical: number;
   lineHeight: number;
+  fontScale: number;
   borderWidth: number;
   borderColor: string;
   maxWidth: number;
@@ -162,6 +163,8 @@ interface CodeStyleInternal {
   borderColor: string;
   borderRadius: number;
   paddingHorizontal: number;
+  /** Negative fills the line (iOS). */
+  paddingVertical: number;
 }
 
 interface ImageStyleInternal {

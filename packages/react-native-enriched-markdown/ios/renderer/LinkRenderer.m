@@ -36,14 +36,17 @@ static NSRange ENRMCollapseLinkIntoPill(NSMutableAttributedString *output, NSRan
   // icon supplied per link (an avatar would become a silhouette).
   RCTUIColor *iconTint = content.iconTintColor ?: (hasOwnIcon ? nil : variant.pill.iconTintColor);
   NSDictionary<NSAttributedStringKey, id> *attributes = [output attributesAtIndex:range.location effectiveRange:NULL];
-  ENRMLinkPillAttachment *pill = [[ENRMLinkPillAttachment alloc]
-      initWithOriginalText:[output attributedSubstringFromRange:range]
-                   variant:variant
-                     label:content.label.length > 0 ? content.label : variant.pill.label
-                   iconUri:hasOwnIcon ? content.iconUri : variant.pill.iconUri
-             iconTintColor:iconTint
-                      font:attributes[NSFontAttributeName] ?: [context getBlockStyle].cachedFont
-            requestHeaders:[config imageRequestHeaders]];
+  UIFont *font = attributes[NSFontAttributeName] ?: [context getBlockStyle].cachedFont;
+  if (variant.pill.fontScale > 0 && variant.pill.fontScale != 1)
+    font = [font fontWithSize:font.pointSize * variant.pill.fontScale];
+  ENRMLinkPillAttachment *pill =
+      [[ENRMLinkPillAttachment alloc] initWithOriginalText:[output attributedSubstringFromRange:range]
+                                                   variant:variant
+                                                     label:content.label.length > 0 ? content.label : variant.pill.label
+                                                   iconUri:hasOwnIcon ? content.iconUri : variant.pill.iconUri
+                                             iconTintColor:iconTint
+                                                      font:font
+                                            requestHeaders:[config imageRequestHeaders]];
   pill.lineHeight = [config lineHeightForLinkPill:variant.pill];
 
   // The placeholder keeps the block context of the text it replaces. The pill draws its own

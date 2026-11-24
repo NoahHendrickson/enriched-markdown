@@ -150,6 +150,7 @@ static inline NSString *normalizedFontWeight(NSString *fontWeight)
   RCTUIColor *_codeBorderColor;
   CGFloat _codeBorderRadius;
   CGFloat _codePaddingHorizontal;
+  CGFloat _codePaddingVertical;
   // Image properties
   CGFloat _imageHeight;
   CGFloat _imageMaxHeight;
@@ -458,6 +459,7 @@ static inline NSString *normalizedFontWeight(NSString *fontWeight)
   copy->_codeBorderColor = [_codeBorderColor copy];
   copy->_codeBorderRadius = _codeBorderRadius;
   copy->_codePaddingHorizontal = _codePaddingHorizontal;
+  copy->_codePaddingVertical = _codePaddingVertical;
   copy->_imageHeight = _imageHeight;
   copy->_imageMaxHeight = _imageMaxHeight;
   copy->_imageAspectRatio = _imageAspectRatio;
@@ -1587,6 +1589,16 @@ static inline NSString *normalizedFontWeight(NSString *fontWeight)
 - (void)setCodePaddingHorizontal:(CGFloat)newValue
 {
   _codePaddingHorizontal = newValue;
+}
+
+- (CGFloat)codePaddingVertical
+{
+  return _codePaddingVertical;
+}
+
+- (void)setCodePaddingVertical:(CGFloat)newValue
+{
+  _codePaddingVertical = newValue;
 }
 
 - (CGFloat)imageHeight
