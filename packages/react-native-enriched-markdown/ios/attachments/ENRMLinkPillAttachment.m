@@ -91,6 +91,12 @@ static CGFloat ENRMLinkPillLabelWidth(NSString *label, UIFont *font)
   return width;
 }
 
+/// The label's font: the surrounding text's, at the variant's scale.
+static UIFont *ENRMLinkPillFont(UIFont *font, LinkPillConfig *pill)
+{
+  return pill.fontScale > 0 && pill.fontScale != 1 ? [font fontWithSize:font.pointSize * pill.fontScale] : font;
+}
+
 @implementation ENRMLinkPillAttachment {
   LinkVariantConfig *_variant;
   LinkPillConfig *_pill;
@@ -117,7 +123,7 @@ static CGFloat ENRMLinkPillLabelWidth(NSString *label, UIFont *font)
     _pill = variant.pill;
     _iconTint = iconTintColor;
     _originalText = [originalText copy];
-    _font = font ?: [UIFont systemFontOfSize:16];
+    _font = ENRMLinkPillFont(font ?: [UIFont systemFontOfSize:16], _pill);
     // The pill is a single line; a label supplied by the app may still carry breaks.
     NSString *visible = label.length > 0 ? label : originalText.string;
     _label = [[visible componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]
@@ -142,7 +148,10 @@ static CGFloat ENRMLinkPillLabelWidth(NSString *label, UIFont *font)
 
 - (void)adoptFont:(UIFont *)font
 {
-  if (!font || [font isEqual:_font])
+  if (!font)
+    return;
+  font = ENRMLinkPillFont(font, _pill);
+  if ([font isEqual:_font])
     return;
   _font = font;
   _labelWidth = 0;
