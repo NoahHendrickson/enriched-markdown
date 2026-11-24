@@ -79,6 +79,12 @@ export function normalizeLinkPillStyle(style: LinkVariantStyle) {
     paddingHorizontal: dimension(config.paddingHorizontal, 6),
     paddingVertical: dimension(config.paddingVertical, 2),
     lineHeight: dimension(config.lineHeight, 0),
+    fontScale:
+      config.fontScale !== undefined &&
+      Number.isFinite(config.fontScale) &&
+      config.fontScale > 0
+        ? config.fontScale
+        : 1,
     borderWidth: dimension(config.borderWidth, 0),
     maxWidth: dimension(config.maxWidth, 0),
   };

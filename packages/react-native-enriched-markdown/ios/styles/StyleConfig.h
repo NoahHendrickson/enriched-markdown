@@ -14,6 +14,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) CGFloat paddingVertical;
 /// Minimum line height of a block that holds the pill; 0 when unset.
 @property (nonatomic, assign) CGFloat lineHeight;
+/// The label's size against the text around the pill.
+@property (nonatomic, assign) CGFloat fontScale;
 @property (nonatomic, assign) CGFloat borderWidth;
 @property (nonatomic, strong) RCTUIColor *borderColor;
 @property (nonatomic, assign) CGFloat maxWidth;
@@ -247,6 +249,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setCodeBorderRadius:(CGFloat)newValue;
 - (CGFloat)codePaddingHorizontal;
 - (void)setCodePaddingHorizontal:(CGFloat)newValue;
+/// Negative fills the line; otherwise the background hugs the code's font plus this much.
+- (CGFloat)codePaddingVertical;
+- (void)setCodePaddingVertical:(CGFloat)newValue;
 // Image properties
 - (CGFloat)imageHeight;
 - (void)setImageHeight:(CGFloat)newValue;

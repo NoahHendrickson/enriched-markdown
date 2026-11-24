@@ -150,6 +150,11 @@ export interface LinkPillStyle {
    * link completes and becomes a pill, which moves the text around it.
    */
   lineHeight?: number;
+  /**
+   * Scales the label against the text around the pill, which shortens the pill with it.
+   * Defaults to 1. iOS only.
+   */
+  fontScale?: number;
   borderWidth?: number;
   borderColor?: string;
   /** Maximum width in points/DIP. 0 uses the available text width. */
@@ -205,6 +210,11 @@ interface CodeStyle {
   borderRadius?: number;
   /** Space between the inline code background's edges and its text. Defaults to 0. iOS and web. */
   paddingHorizontal?: number;
+  /**
+   * Space above and below the code's font, which the background then hugs. Unset, the background
+   * fills the line on iOS, so chips on consecutive lines touch; web defaults to 1.
+   */
+  paddingVertical?: number;
 }
 
 interface ImageStyle {

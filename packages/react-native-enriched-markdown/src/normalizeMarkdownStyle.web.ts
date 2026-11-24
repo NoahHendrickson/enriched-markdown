@@ -170,6 +170,7 @@ export const DEFAULT_NORMALIZED_STYLE: MarkdownStyleInternal = Object.freeze({
     borderColor: '#F8D7DA',
     borderRadius: 3,
     paddingHorizontal: 4,
+    paddingVertical: 1,
   },
   image: {
     height: 200,

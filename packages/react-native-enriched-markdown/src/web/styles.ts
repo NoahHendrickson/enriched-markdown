@@ -296,7 +296,7 @@ function codeStyle(style: MarkdownStyleInternal): CSSProperties {
     backgroundColor: code.backgroundColor,
     border: `1px solid ${code.borderColor}`,
     borderRadius: code.borderRadius,
-    padding: `1px ${code.paddingHorizontal}px`,
+    padding: `${Math.max(0, code.paddingVertical)}px ${code.paddingHorizontal}px`,
     direction: 'ltr',
     unicodeBidi: 'embed',
   };
